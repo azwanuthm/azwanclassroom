@@ -1,0 +1,44 @@
+{
+  "announcement": {
+    "active": true,
+    "text": "Peringatan BDA30603: Pastikan had dimensi Heat Sink (Tapak ≤ 60x60 mm, Tinggi ≤ 50 mm) dipatuhi sebelum eksport fail .STEP."
+  },
+  "apps": [
+    {
+      "id": "heatsink-3d",
+      "title": "Penjana Heat Sink 3D",
+      "course": "BDA30603",
+      "category": "Pemindahan Haba",
+      "version": "v1.0",
+      "description": "Alat bantu reka bentuk sirip haba (Rectangular, Square & Circular Pin) dengan semakan had tugasan dan eksport fail CAD (.STEP).",
+      "url": "https://heatsink-5d9o.vercel.app",
+      "thumbnail": "images/heatsink.jpg",
+      "tags": ["3D Interaktif", "Eksport .STEP", "CAD"],
+      "active": true
+    },
+    {
+      "id": "axial-fan-industri",
+      "title": "Penjana Kipas Paksi Industri",
+      "course": "Makmal Maya & CAD",
+      "category": "Mekanik Bendalir",
+      "version": "v2.0",
+      "description": "Penjana profil bilah keratan C4, analisis segi tiga halaju (U, Vz, W) serta eksport geometri .STEP untuk simulasi.",
+      "url": "https://axialfan-v2.vercel.app",
+      "thumbnail": "images/axialfan.jpg",
+      "tags": ["Aerodinamik", "Segi Tiga Halaju", "Eksport .STEP"],
+      "active": true
+    },
+    {
+      "id": "pc-fan-elektronik",
+      "title": "Penjana Kipas PC & Elektronik",
+      "course": "Low-Re • 40-140mm",
+      "category": "Mekanik Bendalir",
+      "version": "Alpha",
+      "description": "Penjana kipas skala kecil dengan profil bilah nipis, piawaian bingkai 15/25/30mm, metrik beban haba & eksport STEP/STL.",
+      "url": "https://pcfan-alpha.vercel.app",
+      "thumbnail": "images/pcfan.jpg",
+      "tags": ["Low-Re", "Beban Haba", "STEP / STL"],
+      "active": true
+    }
+  ]
+}
