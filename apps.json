@@ -12,7 +12,7 @@
       "version": "v1.0",
       "description": "Alat bantu reka bentuk sirip haba (Rectangular, Square & Circular Pin) dengan semakan had tugasan dan eksport fail CAD (.STEP).",
       "url": "https://heatsink-5d9o.vercel.app",
-      "thumbnail": "images/heatsink.jpg",
+      "thumbnail": "images/heatsink.png",
       "tags": ["3D Interaktif", "Eksport .STEP", "CAD"],
       "active": true
     },
@@ -24,7 +24,7 @@
       "version": "v2.0",
       "description": "Penjana profil bilah keratan C4, analisis segi tiga halaju (U, Vz, W) serta eksport geometri .STEP untuk simulasi.",
       "url": "https://axialfan-v2.vercel.app",
-      "thumbnail": "images/axialfan.jpg",
+      "thumbnail": "images/axialfan.png",
       "tags": ["Aerodinamik", "Segi Tiga Halaju", "Eksport .STEP"],
       "active": true
     },
@@ -36,7 +36,7 @@
       "version": "Alpha",
       "description": "Penjana kipas skala kecil dengan profil bilah nipis, piawaian bingkai 15/25/30mm, metrik beban haba & eksport STEP/STL.",
       "url": "https://pcfan-alpha.vercel.app",
-      "thumbnail": "images/pcfan.jpg",
+      "thumbnail": "images/pcfan.png",
       "tags": ["Low-Re", "Beban Haba", "STEP / STL"],
       "active": true
     }
