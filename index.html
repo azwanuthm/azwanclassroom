@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azwan's Virtual Classroom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Sepanduk Pengumuman (Dikawal dari apps.json) -->
+  <div id="announcement-bar" class="hidden bg-blue-600 text-white text-sm py-2.5 px-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 text-center">
+      <svg class="w-4 h-4 shrink-0 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+      </svg>
+      <span id="announcement-text" class="font-medium"></span>
+    </div>
+  </div>
+
+  <!-- Pengepala (Header) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            A
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Azwan's Virtual Classroom
+          </h1>
+        </div>
+        <p class="text-sm text-slate-500 mt-1">
+          Hab aplikasi makmal maya, penjana CAD &amp; simulasi interaktif untuk P&amp;P Kejuruteraan.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <span id="app-count" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+          Memuatkan...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kandungan Utama -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-1">
+    
+    <!-- Bar Carian & Penapis Kategori -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <!-- Penapis Kategori (Dijana automatik) -->
+      <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Kotak Carian -->
+      <div class="relative w-full md:w-72">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Cari aplikasi atau kod kursus..."
+          class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+        />
+      </div>
+    </div>
+
+    <!-- Grid Kad Aplikasi -->
+    <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Keadaan Kosong (Jika carian tiada hasil) -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+      <p class="text-slate-600 font-medium">Tiada aplikasi yang sepadan ditemui.</p>
+      <p class="text-sm text-slate-400 mt-1">Cuba kata kunci lain atau pilih kategori "Semua".</p>
+    </div>
+
+    <!-- Ralat Muatan Data -->
+    <div id="error-state" class="hidden text-center py-12 bg-amber-50 rounded-2xl border border-amber-200 px-6">
+      <p class="text-amber-800 font-semibold">Fail <code>apps.json</code> tidak dapat dimuatkan.</p>
+      <p class="text-sm text-amber-700 mt-1">
+        Jika anda membuka fail ini secara terus dari komputer (<code>file://</code>), jalankan menggunakan <em>Live Server</em> atau terus hoskan di Vercel / GitHub Pages.
+      </p>
+    </div>
+  </main>
+
+  <!-- Pengaki (Footer) -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>&copy; <span id="year"></span> Azwan's Virtual Classroom. Hak cipta terpelihara.</p>
+      <p>Dihoskan secara statik melalui GitHub &amp; Vercel</p>
+    </div>
+  </footer>
+
+  <!-- Modal Kod QR untuk Dewan Kuliah -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center relative animate-fade-in">
+      <button id="close-qr" aria-label="Tutup" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="qr-course" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 mb-2"></span>
+      <h3 id="qr-title" class="text-lg font-bold text-slate-900"></h3>
+      <p class="text-xs text-slate-500 mt-1">Imbas kod QR untuk buka terus di peranti pelajar</p>
+
+      <div class="my-5 p-4 bg-slate-50 rounded-xl border border-slate-200 inline-block">
+        <img id="qr-image" src="" alt="Kod QR Aplikasi" class="w-52 h-52 mx-auto rounded-lg" />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="qr-url-input" type="text" readonly class="flex-1 text-xs bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-slate-600 focus:outline-none" />
+        <button id="copy-url-btn" class="px-3 py-2 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition shrink-0">
+          Salin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let allApps = [];
+    let selectedCategory = 'Semua';
+    let searchQuery = '';
+
+    const gridEl = document.getElementById('apps-grid');
+    const filtersEl = document.getElementById('category-filters');
+    const searchInput = document.getElementById('search-input');
+    const emptyStateEl = document.getElementById('empty-state');
+    const errorStateEl = document.getElementById('error-state');
+    const appCountEl = document.getElementById('app-count');
+
+    // Modal QR
+    const qrModal = document.getElementById('qr-modal');
+    const qrTitle = document.getElementById('qr-title');
+    const qrCourse = document.getElementById('qr-course');
+    const qrImage = document.getElementById('qr-image');
+    const qrUrlInput = document.getElementById('qr-url-input');
+    const copyUrlBtn = document.getElementById('copy-url-btn');
+
+    async function init() {
+      try {
+        const response = await fetch('./apps.json');
+        if (!response.ok) throw new Error('Gagal memuatkan apps.json');
+        const data = await response.json();
+
+        // Papar pengumuman jika aktif
+        if (data.announcement && data.announcement.active && data.announcement.text.trim() !== '') {
+          document.getElementById('announcement-text').textContent = data.announcement.text;
+          document.getElementById('announcement-bar').classList.remove('hidden');
+        }
+
+        // Tapis hanya aplikasi yang aktif
+        allApps = (data.apps || []).filter(app => app.active !== false);
+        appCountEl.textContent = `${allApps.length} Aplikasi Aktif`;
+
+        renderFilters();
+        renderApps();
+      } catch (err) {
+        console.error(err);
+        errorStateEl.classList.remove('hidden');
+        appCountEl.textContent = 'Ralat Data';
+      }
+    }
+
+    function renderFilters() {
+      const categories = ['Semua', ...new Set(allApps.map(app => app.category).filter(Boolean))];
+      filtersEl.innerHTML = categories.map(cat => {
+        const isActive = cat === selectedCategory;
+        const activeClasses = isActive
+          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+        return `
+          <button
+            data-category="${cat}"
+            class="filter-btn px-3.5 py-1.5 text-sm font-medium rounded-lg border transition ${activeClasses}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.dataset.category;
+          renderFilters();
+          renderApps();
+        });
+      });
+    }
+
+    function renderApps() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = allApps.filter(app => {
+        const matchesCat = selectedCategory === 'Semua' || app.category === selectedCategory;
+        const matchesQuery = !q ||
+          app.title.toLowerCase().includes(q) ||
+          (app.course && app.course.toLowerCase().includes(q)) ||
+          (app.description && app.description.toLowerCase().includes(q)) ||
+          (app.tags && app.tags.some(t => t.toLowerCase().includes(q)));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      gridEl.innerHTML = filtered.map(app => {
+        const tagsHtml = (app.tags || []).map(tag => `
+          <span class="px-2 py-0.5 text-[11px] font-medium bg-slate-100 text-slate-600 rounded-md">
+            ${tag}
+          </span>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-200 transition flex flex-col overflow-hidden group">
+            <!-- Gambar Pratonton -->
+            <div class="relative aspect-video bg-slate-100 overflow-hidden border-b border-slate-100">
+              <img
+                src="${app.thumbnail || ''}"
+                alt="${app.title}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+              />
+              <!-- Placeholder automatik jika gambar belum dimuat naik -->
+              <div class="hidden w-full h-full items-center justify-center flex-col text-slate-400 bg-gradient-to-br from-slate-100 to-slate-200/70 p-4 text-center">
+                <svg class="w-9 h-9 mb-1.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+                <span class="text-xs font-medium text-slate-400">Pratonton 3D / Makmal Maya</span>
+              </div>
+
+              <!-- Lencana Versi -->
+              ${app.version ? `
+                <span class="absolute top-3 right-3 px-2 py-0.5 text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-slate-700 rounded-md border border-slate-200/80 shadow-xs">
+                  ${app.version}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Isi Kandungan Kad -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md">
+                  ${app.course || app.category}
+                </span>
+                <span class="text-xs text-slate-400 font-medium">${app.category || ''}</span>
+              </div>
+
+              <h2 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">
+                ${app.title}
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed flex-1">
+                ${app.description}
+              </p>
+
+              <!-- Tag Ciri -->
+              ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 mt-4">${tagsHtml}</div>` : ''}
+
+              <!-- Butang Tindakan -->
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+                <a
+                  href="${app.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition shadow-xs"
+                >
+                  Buka Aplikasi
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+                <button
+                  onclick="openQR('${app.id}')"
+                  title="Papar Kod QR"
+                  class="p-2 text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openQR(appId) {
+      const app = allApps.find(a => a.id === appId);
+      if (!app) return;
+
+      qrTitle.textContent = app.title;
+      qrCourse.textContent = app.course || app.category;
+      qrUrlInput.value = app.url;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(app.url)}`;
+      copyUrlBtn.textContent = 'Salin';
+
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    }
+
+    function closeQR() {
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    }
+
+    document.getElementById('close-qr').addEventListener('click', closeQR);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQR();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQR();
+    });
+
+    copyUrlBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(qrUrlInput.value);
+      copyUrlBtn.textContent = 'Disalin!';
+      setTimeout(() => copyUrlBtn.textContent = 'Salin', 1500);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+
+    init();
+  </script>
+</body>
+</html>
